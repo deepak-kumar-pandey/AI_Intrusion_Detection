@@ -144,17 +144,52 @@ python src\live_detector.py --list-ifaces
 python src\live_detector.py --iface "\Device\NPF_Loopback"
 ```
 
-### 5. Simulate Safe Local Attacks (Second Terminal)
+### 5. Live Attack Simulation Walkthrough (Two Terminals)
 
-Defaults to loopback (`127.0.0.1`):
+Use `src/simulate_dos.py` to generate safe, real attack traffic on loopback (`127.0.0.1`) and watch `src/live_detector.py` flag it in real time.
+
+**Terminal 1 (Run as Administrator) — start the live monitor on Loopback:**
 
 ```powershell
-# Live UDP flood -> triggers red [ALERT - DOS]
+cd C:\Users\Deepak-Nitro\Documents\major_project\AI_Intrusion_Detection
+.\venv\Scripts\Activate.ps1
+python src\live_detector.py --iface "\Device\NPF_Loopback"
+```
+
+**Terminal 2 — launch live attack simulations:**
+
+```powershell
+cd C:\Users\Deepak-Nitro\Documents\major_project\AI_Intrusion_Detection
+.\venv\Scripts\Activate.ps1
+
+# 1. Volumetric UDP Flood -> triggers [ALERT - DOS]
 python src\simulate_dos.py --mode udp-flood --target 127.0.0.1 --port 8080 --count 5000
 
-# Live port scan -> triggers red [ALERT - PORT SCANNING]
+# 2. Multi-Port Scan -> triggers [ALERT - PORT SCANNING]
 python src\simulate_dos.py --mode port-scan --target 127.0.0.1 --port 8000 --ports 30
 ```
+
+#### Available Simulator CLI Options (`src/simulate_dos.py`)
+
+| Flag | Default | Description |
+| :--- | :--- | :--- |
+| `--mode` | `udp-flood` | Simulation mode: `udp-flood` or `port-scan` |
+| `--target` | `127.0.0.1` | Authorized target IP (`127.0.0.1` for Loopback, or local LAN IP for Wi-Fi/Ethernet) |
+| `--port` | `8080` | Destination UDP port (`udp-flood`) or starting port (`port-scan`) |
+| `--count` | `5000` | Number of UDP packets sent in `udp-flood` mode |
+| `--ports` | `30` | Number of sequential ports probed in `port-scan` mode |
+| `--src-port` | `44444` | Local source port so flood packets group into one flow |
+| `--delay` | `0.0001` | Delay in seconds between packets (`port-scan` enforces at least `0.02s`) |
+
+#### Example Live Terminal Alerts
+
+```text
+[21:30:12] [NORMAL] ( 99.0% ML) TCP   | 192.168.1.5 -> 142.250.183.14:443 | pkts=5
+[21:30:18] [ALERT - DOS] (100.0% RULE: 1200 pkt/s) UDP   | 127.0.0.1 -> 127.0.0.1:8080 | pkts=50
+[21:30:24] [ALERT - PORT SCANNING] (100.0% RULE: 15 ports/10s) UDP   | 127.0.0.1 -> 127.0.0.1:8014 | pkts=1
+```
+
+> **Loopback vs. Wi-Fi/Ethernet:** Traffic sent to `127.0.0.1` only crosses `\Device\NPF_Loopback`. To demonstrate over Wi-Fi or Ethernet, pass that adapter to `--iface` in Terminal 1 and pass your PC's local LAN IP (from `ipconfig`) to `--target` in Terminal 2.
 
 ## Troubleshooting
 
