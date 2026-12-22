@@ -1,0 +1,79 @@
+{
+  "trained_at_utc": "2026-12-22T15:21:57.624620+00:00",
+  "algorithm": "RandomForestClassifier (n_estimators=50, class_weight=balanced_subsample)",
+  "scaler": "StandardScaler (fit strictly on train split)",
+  "total_rows": 2520751,
+  "train_rows": 2016600,
+  "test_rows": 504151,
+  "feature_count": 52,
+  "classes": [
+    "Bots",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Normal Traffic",
+    "Port Scanning",
+    "Web Attacks"
+  ],
+  "train_minutes": 1.47,
+  "accuracy": 0.9987702097189136,
+  "macro_f1": 0.9609207208302367,
+  "weighted_f1": 0.9987933105611903,
+  "classification_report": {
+    "Bots": {
+      "precision": 0.683991683991684,
+      "recall": 0.8457583547557841,
+      "f1-score": 0.7563218390804598,
+      "support": 389.0
+    },
+    "Brute Force": {
+      "precision": 0.9994532531437944,
+      "recall": 0.9989071038251366,
+      "f1-score": 0.9991801038535119,
+      "support": 1830.0
+    },
+    "DDoS": {
+      "precision": 1.0,
+      "recall": 0.999648478693903,
+      "f1-score": 0.9998242084497139,
+      "support": 25603.0
+    },
+    "DoS": {
+      "precision": 0.996421768007002,
+      "recall": 0.9989161010606725,
+      "f1-score": 0.9976673754752239,
+      "support": 38749.0
+    },
+    "Normal Traffic": {
+      "precision": 0.9996894921763971,
+      "recall": 0.9988711540480941,
+      "f1-score": 0.999280155572348,
+      "support": 419012.0
+    },
+    "Port Scanning": {
+      "precision": 0.9895127812977933,
+      "recall": 0.9987320138927174,
+      "f1-score": 0.9941010234038467,
+      "support": 18139.0
+    },
+    "Web Attacks": {
+      "precision": 0.9858490566037735,
+      "recall": 0.9743589743589743,
+      "f1-score": 0.9800703399765534,
+      "support": 429.0
+    },
+    "accuracy": 0.9987702097189136,
+    "macro avg": {
+      "precision": 0.9507025764600634,
+      "recall": 0.9735988829478975,
+      "f1-score": 0.9609207208302367,
+      "support": 504151.0
+    },
+    "weighted avg": {
+      "precision": 0.9988317277718172,
+      "recall": 0.9987702097189136,
+      "f1-score": 0.9987933105611903,
+      "support": 504151.0
+    }
+  }
+}

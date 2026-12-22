@@ -2,9 +2,12 @@
 venv/
 env/
 
-# Large Datasets
+# Large Datasets (keep small demo samples tracked)
+data/*.csv
 data/raw/*.csv
 data/raw/*.pcap
+!data/demo_sample_traffic.csv
+!data/CampusAttackSample.csv
 
 # Large Model Artifacts
 models/random_forest_model.pkl
